@@ -1,0 +1,186 @@
+/*
+  Neel (indigo) for actions, haldi (turmeric) for anything still waiting, leaf green only for money that has
+  really been issued. The refund slip is the one decorated object: everything else stays flat and quiet.
+*/
+:root {
+  color-scheme: light;
+  --ink: #17203d;
+  --ink-soft: #56607f;
+  --line: #d3d9e8;
+  --ground: #e9edf6;
+  --paper: #ffffff;
+  --neel: #233a8f;
+  --neel-deep: #1a2c70;
+  --haldi: #f5b82e;
+  --haldi-pale: #fdf0cd;
+  --leaf: #17734a;
+  --brick: #a82a1c;
+  --brick-pale: #fbe7e3;
+  --font: "Anek Latin Variable", "Anek Devanagari Variable", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.45 var(--font); }
+h1, h2, p, dl, ol, ul, blockquote, fieldset { margin: 0; padding: 0; }
+h1, h2 { font-stretch: 85%; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+dd { margin: 0; }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--neel); background: var(--paper); color: var(--neel); padding: 0.4rem 0.9rem; border-radius: 4px; font-weight: 550; }
+button:hover:not(:disabled) { background: var(--ground); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--neel); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--neel-deep); }
+button.danger { background: var(--brick); border-color: var(--brick); color: #fff; }
+button.danger:hover:not(:disabled) { background: #8c2116; }
+button.link { border: 0; background: none; padding: 0.2rem 0; text-decoration: underline; text-underline-offset: 3px; }
+button.quiet { border-color: transparent; background: none; color: inherit; }
+button.quiet:hover:not(:disabled) { background: rgb(255 255 255 / 0.15); }
+input:not([type="checkbox"], [type="radio"]), select { background: var(--paper); border: 1px solid #8d97b5; border-radius: 4px; padding: 0.45rem 0.6rem; min-width: 0; }
+input[type="checkbox"], input[type="radio"] { width: 1.1rem; height: 1.1rem; accent-color: var(--neel); }
+:focus-visible { outline: 3px solid var(--haldi); outline-offset: 2px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--ink-soft); font-size: 0.9rem; }
+.amount { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.problem { background: var(--brick-pale); color: #7d1d12; border-left: 4px solid var(--brick); padding: 0.5rem 0.75rem; }
+.notice { background: var(--paper); border-left: 4px solid var(--neel); padding: 0.5rem 0.75rem; }
+.page-note { padding: 1.5rem 0; color: var(--ink-soft); }
+#root > .page-note { padding: 2rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-stretch: 85%; font-size: 1.25rem; white-space: nowrap; }
+
+/* Sign in */
+.signin { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; padding: 1rem clamp(1rem, 5vw, 4rem) 3rem; background: var(--neel); }
+.signin-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; }
+.signin-bar select { color: var(--ink); }
+.signin-form { align-self: center; width: min(26rem, 100%); background: var(--paper); padding: 2rem; border-radius: 4px; display: grid; gap: 1rem; }
+.signin-form h1 { font-size: 2.1rem; }
+.signin-form label { display: grid; gap: 0.25rem; font-weight: 550; }
+.signin-form button { padding: 0.6rem; }
+.signin-staff { background: var(--ink); grid-template-rows: 1fr; }
+
+/* Customer home */
+.home { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.topbar, .staff-bar { display: flex; align-items: center; gap: 1rem; padding: 0.6rem clamp(1rem, 2.5vw, 2rem); background: var(--neel); color: #fff; }
+.topbar-end { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+.topbar select { color: var(--ink); padding-block: 0.25rem; }
+.pane-switch { display: none; }
+.panes { display: grid; grid-template-columns: minmax(20rem, 5fr) minmax(24rem, 7fr); min-height: 0; }
+
+.orders { overflow-y: auto; padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 3rem; }
+.orders > h1 { margin-bottom: 0.5rem; }
+.order { padding: 1rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.3rem; }
+.order-head { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.order-id { margin-left: auto; font-variant-numeric: tabular-nums; }
+.dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 2px solid var(--neel); align-self: center; }
+.dot-shipped { background: linear-gradient(90deg, var(--neel) 50%, transparent 50%); }
+.dot-delivered { background: var(--neel); }
+.dot-cancelled { border-color: var(--ink-soft); border-radius: 0; }
+.order-items { font-size: 1.1rem; }
+.order-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.order-refund { margin-top: 0.4rem; background: var(--paper); padding: 0.75rem 0.9rem; border-radius: 4px; }
+
+/* Progress of one refund */
+.progress { display: grid; gap: 0.5rem; --tone: var(--haldi); }
+.progress-issued { --tone: var(--leaf); }
+.progress-issued strong { color: var(--leaf); }
+.progress-rejected strong, .progress-failed strong { color: var(--brick); }
+.progress ol { display: flex; gap: 4px; }
+.progress li { flex: 1; border-top: 5px solid var(--line); padding-top: 0.3rem; font-size: 0.85rem; line-height: 1.2; color: var(--ink-soft); }
+.progress li[data-done="true"] { border-color: var(--tone); color: var(--ink); }
+
+/* Conversation */
+.chat { background: var(--paper); display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.chat-log { overflow-y: auto; padding: 1.5rem clamp(1rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1rem; }
+.said { align-self: flex-end; background: var(--neel); color: #fff; padding: 0.5rem 0.9rem; border-radius: 14px 14px 2px 14px; max-width: min(34rem, 85%); overflow-wrap: anywhere; }
+.reply { display: grid; gap: 0.75rem; max-width: 36rem; }
+.source { color: var(--ink-soft); font-size: 0.88rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 36rem; }
+.choices-list { flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 4px; max-height: 21rem; overflow-y: auto; flex-wrap: nowrap; flex-shrink: 0; }
+.choices-list > button:not(.primary), .choices-list > label { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0.55rem 0.9rem; color: var(--ink); font-weight: 400; cursor: pointer; }
+.choices-list > button .muted { grid-row: 2; }
+.choices-list > button .amount { grid-row: 1; grid-column: 2; }
+.choices-list > label { grid-template-columns: auto 1fr auto; align-items: center; }
+.choices-list > .primary { margin: 0.75rem 0.9rem; align-self: flex-start; }
+.choices-list :focus-visible { outline-offset: -3px; }
+.composer { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 0.75rem; padding: 0.9rem clamp(1rem, 3vw, 2.5rem); border-top: 1px solid var(--line); }
+.composer-human { justify-self: start; }
+.amount-form { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: end; gap: 0.3rem 0.75rem; }
+.amount-form label { display: grid; font-weight: 550; }
+.amount-form .muted { grid-row: 2; grid-column: 1 / -1; }
+
+/* The refund slip: a counter slip with a torn edge. Consent to move money lives here and nowhere else. */
+.slip { --notch: 7px; background: var(--haldi-pale); padding: 1.4rem 1.25rem 1.25rem; display: grid; gap: 0.9rem; max-width: 27rem;
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) 50% 0 / calc(var(--notch) * 3) 100% repeat-x;
+  mask: radial-gradient(circle at 50% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) 50% 0 / calc(var(--notch) * 3) 100% repeat-x; }
+.slip-head, .slip-total, .slip-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.slip-lines dd, .slip-total strong { font-variant-numeric: tabular-nums; }
+.slip-lines { display: grid; gap: 0.2rem; }
+.slip-total { border-block: 1.5px solid var(--ink); padding: 0.35rem 0; }
+.slip-total strong { font-size: 2rem; line-height: 1.1; font-stretch: 85%; }
+.slip-facts { display: grid; gap: 0.35rem; font-size: 0.95rem; }
+.slip-facts > div { display: grid; grid-template-columns: 7.5rem 1fr; }
+.slip-facts dt { color: #5d5333; }
+.slip blockquote { font-size: 0.95rem; }
+.slip cite { display: block; font-style: normal; color: #5d5333; font-size: 0.88rem; }
+.slip-review { font-weight: 550; }
+.slip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; }
+.slip-actions .muted { color: #5d5333; }
+.slip-torn { background: var(--ground); }
+
+/* Staff console */
+.staff { min-height: 100dvh; }
+.staff-bar { background: var(--ink); flex-wrap: wrap; }
+.staff-bar nav { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-right: auto; }
+.staff-bar a { color: #fff; text-decoration: none; padding: 0.3rem 0.7rem; border-radius: 4px; }
+.staff-bar a:hover { background: rgb(255 255 255 / 0.12); }
+.staff-bar a.active { background: #fff; color: var(--ink); }
+.staff-main { max-width: 76rem; margin: 0 auto; padding: 1.75rem clamp(1rem, 2.5vw, 2rem) 4rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.staff-main section { display: grid; gap: 0.75rem; justify-items: start; min-width: 0; }
+.lead { color: var(--ink-soft); max-width: 44rem; }
+.ticket { background: var(--paper); border-radius: 4px; padding: 1.25rem; display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+.ticket header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+.ticket header h2 { font-size: 1.9rem; }
+.ticket header .muted { margin-left: auto; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.9rem 1.5rem; width: 100%; }
+.facts dt { color: var(--ink-soft); font-size: 0.9rem; }
+.facts dd { font-weight: 600; overflow-wrap: anywhere; }
+.decide { display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; align-items: end; border-top: 1px solid var(--line); padding-top: 1rem; }
+.decide fieldset { display: flex; gap: 1rem; padding-bottom: 0.45rem; }
+.decide legend { float: left; margin-right: 1rem; color: var(--ink-soft); }
+.decide label:has(select), .inline-form label { display: grid; gap: 0.2rem; }
+.decide fieldset label { display: flex; gap: 0.4rem; align-items: center; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; }
+.table-scroll { overflow-x: auto; background: var(--paper); border-radius: 4px; width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--ink-soft); font-weight: 550; white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.audit td { font-size: 0.9rem; }
+.ref { white-space: nowrap; }
+.audit pre { margin: 0.4rem 0 0; max-width: 28rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; }
+summary { cursor: pointer; }
+.switch { background: var(--paper); border-left: 8px solid var(--leaf); padding: 1.25rem; border-radius: 4px; }
+.switch-off { border-color: var(--brick); }
+.stepup { border: 0; border-radius: 4px; padding: 1.5rem; width: min(24rem, calc(100vw - 2rem)); color: var(--ink); }
+.stepup::backdrop { background: rgb(23 32 61 / 0.6); }
+.stepup form, .stepup label { display: grid; gap: 0.75rem; }
+.stepup label { gap: 0.25rem; }
+.stepup input { font-size: 1.6rem; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .panes[data-pane="orders"] .chat, .panes[data-pane="support"] .orders { display: none; }
+  .topbar { flex-wrap: wrap; gap: 0.5rem; }
+  .topbar .who { display: none; }
+  .pane-switch { display: flex; order: 3; width: 100%; }
+  .pane-switch button { flex: 1; background: none; color: #fff; border: 0; border-bottom: 3px solid transparent; border-radius: 0; }
+  .pane-switch button[aria-pressed="true"] { border-color: var(--haldi); }
+  .pane-switch button:hover:not(:disabled) { background: rgb(255 255 255 / 0.1); }
+  .ticket header .muted { margin-left: 0; }
+}

@@ -1,0 +1,11 @@
+.env
+target/
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+audit-export/
+.idea/
+.vscode/
+.DS_Store

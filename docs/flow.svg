@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="system-ui, sans-serif" font-size="15" fill="#17203d">
+  <rect width="960" height="330" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#17203d"/></marker></defs>
+  <g fill="#e9edf6" stroke="#233a8f" stroke-width="1.5">
+    <rect x="20" y="120" width="150" height="80" rx="4"/>
+    <rect x="290" y="120" width="180" height="80" rx="4"/>
+    <rect x="290" y="10" width="180" height="60" rx="4"/>
+    <rect x="590" y="120" width="150" height="80" rx="4"/>
+    <rect x="290" y="255" width="450" height="60" rx="4"/>
+  </g>
+  <rect x="825" y="120" width="115" height="80" rx="4" fill="#fdf0cd" stroke="#b98200" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <g font-weight="600"><text x="95" y="155">Browser</text><text x="380" y="155">Backend API</text><text x="380" y="36">Chatbot</text><text x="665" y="155">Worker</text><text x="882" y="155">Provider</text><text x="515" y="281">PostgreSQL</text></g>
+    <g font-size="13"><text x="95" y="177">refund slip</text><text x="380" y="177">decides</text><text x="380" y="56">labels the request</text><text x="665" y="177">holds the send key</text><text x="882" y="177">pays</text><text x="515" y="301">balances, limits, tickets, outbox, audit</text>
+      <text x="230" y="140">one-time code</text><text x="783" y="150">once</text></g>
+  </g>
+  <g stroke="#17203d" stroke-width="1.5" fill="none">
+    <path d="M172 150H288" marker-end="url(#a)"/><path d="M288 176H172" marker-end="url(#a)"/>
+    <path d="M365 118V72" marker-end="url(#a)"/><path d="M395 72V118" marker-end="url(#a)"/>
+    <path d="M380 202V253" marker-start="url(#a)" marker-end="url(#a)"/><path d="M665 202V253" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M742 160H823" marker-end="url(#a)"/>
+  </g>
+</svg>

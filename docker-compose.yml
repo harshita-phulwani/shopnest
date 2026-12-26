@@ -1,0 +1,106 @@
+# Local demo of the whole system. Create .env first:  python scripts/setup_env.py
+name: shopnest
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopnest
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?run python scripts/setup_env.py}
+    volumes: [db-data:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shopnest"]
+      interval: 3s
+      retries: 20
+
+  # Serves customers and staff. Has no gateway key.
+  backend-api:
+    build: backend
+    environment:
+      SPRING_PROFILES_ACTIVE: api,demo
+      DB_URL: jdbc:postgresql://db:5432/shopnest
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+      POLICY_SIGNING_KEY: ${POLICY_SIGNING_KEY}
+      AUDIT_ALIAS_KEY: ${AUDIT_ALIAS_KEY}
+      PRINCIPAL_KEY: ${PRINCIPAL_KEY}
+      CHATBOT_SERVICE_TOKEN: ${CHATBOT_SERVICE_TOKEN}
+      GATEWAY_WEBHOOK_SECRET: ${GATEWAY_WEBHOOK_SECRET}
+      COMMERCE_FEED_SECRET: ${COMMERCE_FEED_SECRET}
+      CHATBOT_URL: http://chatbot:8000
+      SECURE_COOKIES: "false"       # plain HTTP on localhost only
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [data, web, chat, webhooks]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /actuator/health HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
+      interval: 5s
+      retries: 30
+
+  # Sends refunds. Holds the gateway keys and publishes no port.
+  backend-worker:
+    build: backend
+    environment:
+      SPRING_PROFILES_ACTIVE: worker
+      DB_MIGRATE: "false"
+      DB_URL: jdbc:postgresql://db:5432/shopnest
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+      POLICY_SIGNING_KEY: ${POLICY_SIGNING_KEY}
+      AUDIT_ALIAS_KEY: ${AUDIT_ALIAS_KEY}
+      GATEWAY_URL: http://gateway:8090
+      GATEWAY_SEND_KEY: ${GATEWAY_SEND_KEY}
+      GATEWAY_READ_KEY: ${GATEWAY_READ_KEY}
+    volumes: [audit-export:/audit-export]
+    depends_on:
+      backend-api: { condition: service_healthy }
+    networks: [data, payments]
+
+  # Reads customer text. Can reach the backend and, if configured, a model provider.
+  chatbot:
+    build:
+      context: chatbot-service
+      args:
+        WITH_BEDROCK: ${WITH_BEDROCK:-0}
+    environment:
+      BACKEND_URL: http://backend-api:8080
+      CHATBOT_SERVICE_TOKEN: ${CHATBOT_SERVICE_TOKEN}
+      INTENT_PROVIDER: ${INTENT_PROVIDER:-rules}
+      INTENT_MODEL: ${INTENT_MODEL:-}
+      INTENT_BASE_URL: ${INTENT_BASE_URL:-}
+      INTENT_API_KEY: ${INTENT_API_KEY:-}
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]   # for a model running on this computer
+    networks: [chat]
+
+  # Stand-in for the real payment provider.
+  gateway:
+    build: gateway-simulator
+    environment:
+      GATEWAY_SEND_KEY: ${GATEWAY_SEND_KEY}
+      GATEWAY_READ_KEY: ${GATEWAY_READ_KEY}
+      GATEWAY_WEBHOOK_SECRET: ${GATEWAY_WEBHOOK_SECRET}
+      WEBHOOK_URL: http://backend-api:8080/api/webhooks/gateway
+    ports: ["127.0.0.1:8090:8090"]
+    networks: [payments, webhooks]
+
+  frontend:
+    build: frontend
+    ports: ["127.0.0.1:3000:8080"]
+    depends_on:
+      backend-api: { condition: service_healthy }
+    networks: [web]
+
+networks:
+  data: { internal: true }
+  web:
+  chat:
+  payments:
+  webhooks: { internal: true }
+
+volumes:
+  db-data:
+  audit-export:

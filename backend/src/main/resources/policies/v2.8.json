@@ -1,0 +1,62 @@
+{
+  "version": "v2.8",
+  "rules": {
+    "directPaise": 500000,
+    "capPaise": 1000000,
+    "windowSeconds": 86400,
+    "returnWindowDays": 30,
+    "nonReturnableCategories": ["HYGIENE", "GIFT_CARD"]
+  },
+  "sections": [
+    {"id": "returns.window", "document": "Returns policy", "section": "2.1", "topic": "returns", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "Most items can be returned within 30 days of delivery. The day you file the request is the day that counts.",
+       "hi": "ज़्यादातर सामान डिलीवरी के 30 दिनों के भीतर लौटाया जा सकता है। जिस दिन आप अनुरोध दर्ज करते हैं, वही दिन गिना जाता है।",
+       "hinglish": "Zyadatar items delivery ke 30 din ke andar return ho sakte hain. Jis din aap request file karte hain, wahi din count hota hai."}},
+    {"id": "returns.receipt", "document": "Returns policy", "section": "2.4", "topic": "returns", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "For a change of mind, the refund starts after our warehouse receives the item.",
+       "hi": "मन बदलने पर रिफ़ंड तब शुरू होता है जब सामान हमारे वेयरहाउस में पहुँच जाता है।",
+       "hinglish": "Mann badalne par refund tab start hota hai jab item hamare warehouse mein pahunch jata hai."}},
+    {"id": "returns.excluded", "document": "Returns policy", "section": "3.2", "topic": "returns", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "Hygiene products and gift cards cannot be returned, unless a hygiene product arrived damaged.",
+       "hi": "हाइजीन उत्पाद और गिफ़्ट कार्ड लौटाए नहीं जा सकते, सिवाय तब जब हाइजीन उत्पाद ख़राब पहुँचा हो।",
+       "hinglish": "Hygiene products aur gift cards return nahi hote, jab tak hygiene product damaged na aaya ho."}},
+    {"id": "refunds.method", "document": "Refunds policy", "section": "1.1", "topic": "refunds", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "Refunds go back to the original payment method. They cannot be sent to a different account.",
+       "hi": "रिफ़ंड मूल भुगतान माध्यम में ही वापस जाता है। इसे किसी दूसरे खाते में नहीं भेजा जा सकता।",
+       "hinglish": "Refund original payment method mein hi wapas jata hai. Kisi doosre account mein nahi bheja ja sakta."}},
+    {"id": "refunds.cancelled", "document": "Refunds policy", "section": "1.3", "topic": "refunds", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "An order cancelled before shipping is refunded in full, including the delivery charge.",
+       "hi": "शिपिंग से पहले रद्द किए गए ऑर्डर का पूरा पैसा, डिलीवरी शुल्क सहित, लौटाया जाता है।",
+       "hinglish": "Shipping se pehle cancel hue order ka poora refund milta hai, delivery charge ke saath."}},
+    {"id": "refunds.review", "document": "Refunds policy", "section": "2.2", "topic": "refunds", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "Some refunds are checked by a person before we issue them, including every request above ₹5,000.",
+       "hi": "कुछ रिफ़ंड जारी होने से पहले एक व्यक्ति द्वारा जाँचे जाते हैं, जिनमें ₹5,000 से ऊपर का हर अनुरोध शामिल है।",
+       "hinglish": "Kuch refunds issue hone se pehle ek insaan check karta hai, jismein ₹5,000 se upar ki har request shaamil hai."}},
+    {"id": "digital.activated", "document": "Digital goods policy", "section": "1.2", "topic": "digital", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "A digital licence cannot be refunded once it has been activated.",
+       "hi": "डिजिटल लाइसेंस एक बार सक्रिय हो जाने के बाद रिफ़ंड नहीं किया जा सकता।",
+       "hinglish": "Digital licence ek baar activate ho jaye to uska refund nahi hota."}},
+    {"id": "damaged.inspection", "document": "Damaged items policy", "section": "1.1", "topic": "damaged", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "If an item arrives damaged or wrong, we refund it after an inspection confirms the problem.",
+       "hi": "अगर सामान ख़राब या ग़लत पहुँचा है, तो जाँच में पुष्टि होने के बाद हम रिफ़ंड करते हैं।",
+       "hinglish": "Agar item damaged ya galat aaya hai, to inspection mein confirm hone ke baad hum refund karte hain."}},
+    {"id": "shipping.delivery", "document": "Shipping policy", "section": "2.1", "topic": "shipping", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "Orders usually arrive 3 to 7 days after they ship. A return can be requested once the order is delivered.",
+       "hi": "ऑर्डर आमतौर पर शिप होने के 3 से 7 दिन में पहुँचता है। डिलीवरी के बाद ही रिटर्न का अनुरोध किया जा सकता है।",
+       "hinglish": "Order aam taur par ship hone ke 3 se 7 din mein pahunchta hai. Delivery ke baad hi return request ho sakti hai."}},
+    {"id": "escalation.review", "document": "Escalation policy", "section": "1.1", "topic": "escalation", "effectiveAt": "2026-06-01",
+     "text": {
+       "en": "Our review team works Monday to Saturday, 9 am to 9 pm IST. A request keeps its place while the team is away.",
+       "hi": "हमारी समीक्षा टीम सोमवार से शनिवार, सुबह 9 से रात 9 बजे (IST) काम करती है। टीम के न होने पर भी अनुरोध अपनी जगह बना रहता है।",
+       "hinglish": "Hamari review team Monday se Saturday, subah 9 se raat 9 baje (IST) kaam karti hai. Team ke na hone par bhi request apni jagah bani rehti hai."}}
+  ]
+}

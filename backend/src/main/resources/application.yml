@@ -1,0 +1,55 @@
+# Secrets come from the environment and have no defaults. Each process gets only the ones it needs.
+spring:
+  application.name: shopnest
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shopnest}
+    username: shopnest_app            # restricted role, see db/migration/V2__app_role.sql
+    password: ${DB_APP_PASSWORD}
+    hikari.maximum-pool-size: 16
+  flyway:
+    enabled: ${DB_MIGRATE:true}
+    user: ${DB_OWNER:postgres}
+    password: ${DB_OWNER_PASSWORD:}
+    placeholders.appPassword: ${DB_APP_PASSWORD}
+  jackson.serialization.write-dates-as-timestamps: false
+  task.scheduling.pool.size: 4        # a slow provider call must not delay the other jobs
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native    # trusts X-Forwarded-For from private addresses only
+  max-http-request-header-size: 16KB
+  tomcat.max-http-form-post-size: 64KB
+
+management.endpoints.web.exposure.include: health
+
+shopnest:
+  secure-cookies: ${SECURE_COOKIES:true}
+  audit-export-dir: ${AUDIT_EXPORT_DIR:./audit-export}
+  keys:
+    policy-signing: ${POLICY_SIGNING_KEY:}
+    audit-alias: ${AUDIT_ALIAS_KEY:}
+    principal: ${PRINCIPAL_KEY:}
+    gateway-webhook: ${GATEWAY_WEBHOOK_SECRET:}
+    commerce-feed: ${COMMERCE_FEED_SECRET:}
+  chatbot:
+    url: ${CHATBOT_URL:http://localhost:8000}
+    service-token: ${CHATBOT_SERVICE_TOKEN:}
+    timeout: 6s
+  gateway:
+    url: ${GATEWAY_URL:http://localhost:8090}
+    send-key: ${GATEWAY_SEND_KEY:}
+    read-key: ${GATEWAY_READ_KEY:}
+    timeout: 5s
+  # Hard ceilings in paise. A policy release can go lower, never higher.
+  limits:
+    direct-paise: 500000
+    cap-paise: 1000000
+    turns-per-minute: 30
+    logins-per-minute: 10
+  support:
+    holidays: []
+
+---
+spring:
+  config.activate.on-profile: demo
+  flyway.locations: classpath:db/migration,classpath:db/demo

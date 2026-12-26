@@ -1,0 +1,2 @@
+# Only needed for INTENT_PROVIDER=bedrock
+boto3>=1.35,<2
